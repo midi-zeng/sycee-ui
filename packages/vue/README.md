@@ -22,7 +22,7 @@ as [`@sycee-ui/react`](../react).
 npm install @sycee-ui/vue
 ```
 
-Requires **Vue ≥ 3.4**. The compiled stylesheet ships inside the package,
+Requires **Vue ≥ 3.5.0**. The compiled stylesheet ships inside the package,
 so there is nothing else to install.
 
 ## Quick start
@@ -136,8 +136,8 @@ full token reference and the SCSS source live in
 
 ## TypeScript
 
-Prop interfaces use Vue 3.4+'s reactive-props destructure and are fully
-typed; shared unions `ComponentSize`, `ColorType`, `BorderType` and
+Components use Vue 3.5's reactive props destructure with fully typed props.
+Shared unions `ComponentSize`, `ColorType`, `BorderType` and
 `InputStatus` are exported from the package root, along with
 `SelectOption` and `TableColumn`. Bundled `.d.ts` files (generated with
 `vue-tsc`) mean no extra `@types` package.

@@ -443,6 +443,6 @@ Default size everywhere: `md`. Sizes map to `--sm/--md/--lg` modifiers.
 
 ## 9. Versioning & compatibility
 
-- React peer: `react >= 18`, Vue peer: `vue >= 3.4`.
+- React peer: `react >= 18`, Vue peer: `vue >= 3.5.0`.
 - Browser target: modern evergreen (ES2020, `:has()` and `color-mix` allowed).
 - Dark mode: `data-theme="dark"` attribute on `<html>`.

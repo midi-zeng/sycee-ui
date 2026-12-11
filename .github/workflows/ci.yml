@@ -28,6 +28,26 @@ jobs:
       - name: Build packages
         run: pnpm --filter './packages/*' build
 
+      - name: Import the packed Vue library on the minimum supported Vue version
+        run: |
+          consumer_dir=$(mktemp -d)
+          trap 'rm -rf "$consumer_dir"' EXIT
+          pnpm --filter @sycee-ui/utils pack --pack-destination "$consumer_dir"
+          pnpm --filter @sycee-ui/vue pack --pack-destination "$consumer_dir"
+
+          cd "$consumer_dir"
+          echo '{"private":true}' > package.json
+          npm install --strict-peer-deps --no-audit --no-fund vue@3.5.0 ./sycee-ui-utils-*.tgz ./sycee-ui-vue-*.tgz
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import { version } from 'vue';
+          import { Button } from '@sycee-ui/vue';
+          import manifest from '@sycee-ui/vue/package.json' with { type: 'json' };
+
+          assert.equal(manifest.peerDependencies.vue, `>=${version}`);
+          assert.ok(Button);
+          JS
+
       - name: Test
         run: pnpm --filter './packages/*' test
 

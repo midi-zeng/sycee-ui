@@ -43,7 +43,7 @@ Sycee UI takes the best idea from each and applies it to **both** ecosystems:
 | [`@sycee-ui/vue`](./packages/vue) | The same 50 components as Vue 3 SFCs (`v-model`, slots) | [![npm](https://img.shields.io/npm/v/@sycee-ui/vue)](https://www.npmjs.com/package/@sycee-ui/vue) |
 | [`@sycee-ui/styles`](./packages/styles) | SCSS design tokens + compiled stylesheet | [![npm](https://img.shields.io/npm/v/@sycee-ui/styles)](https://www.npmjs.com/package/@sycee-ui/styles) |
 
-Requires **React ≥ 18** or **Vue ≥ 3.4**. Both component packages ship the
+Requires **React ≥ 18** or **Vue ≥ 3.5.0**. Both component packages ship the
 compiled stylesheet themselves (`styles.css`), so `@sycee-ui/styles` is only
 needed if you want the SCSS source.
 
@@ -175,7 +175,7 @@ so you can import individual token files or bake overrides in at compile time.
 ## Features
 
 - **50 components** — one stylesheet, one design language, parallel APIs for
-  React 18+ and Vue 3.4+
+  React 18+ and Vue 3.5.0+
 - **CSS-variable theming** — re-brand by overriding tokens; dark mode via
   `data-theme="dark"`
 - **Imperative APIs** — `message` toasts and `dialog` confirm/alert dialogs

@@ -12,7 +12,7 @@ npm install @sycee-ui/vue
 pnpm add @sycee-ui/vue
 ```
 
-Peer requirements: Vue 3.4+ (Composition API required).
+Install in an app running **Vue 3.5.0 or later**. Components use Vue's built-in `useId()` for SSR-stable IDs.
 
 ## Usage
 
