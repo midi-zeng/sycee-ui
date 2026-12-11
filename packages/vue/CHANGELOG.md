@@ -1,5 +1,15 @@
 # @sycee-ui/vue
 
+## 0.4.0
+
+### Minor Changes
+
+- [#5](https://github.com/midi-zeng/sycee-ui/pull/5) [`f72b62b`](https://github.com/midi-zeng/sycee-ui/commit/f72b62bd29ca9eab4c98d21b77dc47abfb9a9872) Thanks [@midi-zeng](https://github.com/midi-zeng)! - Require Vue 3.5.0 or later to match the component library's use of `useId()`. Applications using Vue 3.4 must upgrade Vue before installing this release.
+
+### Patch Changes
+
+- [#5](https://github.com/midi-zeng/sycee-ui/pull/5) [`f72b62b`](https://github.com/midi-zeng/sycee-ui/commit/f72b62bd29ca9eab4c98d21b77dc47abfb9a9872) Thanks [@midi-zeng](https://github.com/midi-zeng)! - Refine button colors in light and dark themes and make soft and solid hover and pressed states visible in both frameworks.
+
 ## 0.3.0
 
 ### Minor Changes

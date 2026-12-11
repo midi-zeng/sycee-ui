@@ -1,5 +1,11 @@
 # @sycee-ui/react
 
+## 0.4.0
+
+### Patch Changes
+
+- [#5](https://github.com/midi-zeng/sycee-ui/pull/5) [`f72b62b`](https://github.com/midi-zeng/sycee-ui/commit/f72b62bd29ca9eab4c98d21b77dc47abfb9a9872) Thanks [@midi-zeng](https://github.com/midi-zeng)! - Refine button colors in light and dark themes and make soft and solid hover and pressed states visible in both frameworks.
+
 ## 0.3.0
 
 ### Minor Changes
