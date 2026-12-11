@@ -1,4 +1,5 @@
 import { defineConfig } from 'vitepress';
+import vuePackage from '../../packages/vue/package.json';
 import react from '@vitejs/plugin-react';
 import { SPONSOR_URL } from './sponsor';
 
@@ -118,7 +119,7 @@ const rootThemeConfig = {
     { text: 'Playground', link: '/playground/' },
     { text: '♥ Sponsor', link: SPONSOR_URL },
     {
-      text: '0.1.0',
+      text: vuePackage.version,
       items: [
         {
           text: 'Changelog',
@@ -170,7 +171,7 @@ const zhThemeConfig = {
     { text: '演练场', link: '/zh/playground/' },
     { text: '♥ 赞助', link: SPONSOR_URL },
     {
-      text: '0.1.0',
+      text: vuePackage.version,
       items: [
         {
           text: '更新日志',

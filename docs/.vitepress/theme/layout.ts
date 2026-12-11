@@ -17,8 +17,9 @@ import ZhComponentPage from './components/ZhComponentPage.vue';
 export default {
   extends: DefaultTheme,
   Layout() {
+    const { lang } = useData();
     return h(DefaultTheme.Layout, null, {
-      'home-hero-image': () => h(HomeHeroDemo),
+      'home-hero-image': () => h(HomeHeroDemo, { key: lang.value }),
       'home-features-after': () => h(HomeSponsor),
     });
   },

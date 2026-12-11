@@ -18,13 +18,11 @@
   font-size: var(--sy-font-size-md);
   font-weight: var(--sy-font-weight-medium);
   white-space: nowrap;
-  letter-spacing: 0.005em;
   transition:
     color var(--sy-duration-fast) var(--sy-ease),
     background-color var(--sy-duration-fast) var(--sy-ease),
     border-color var(--sy-duration-fast) var(--sy-ease),
-    box-shadow var(--sy-duration-fast) var(--sy-ease),
-    transform var(--sy-duration-fast) var(--sy-ease);
+    box-shadow var(--sy-duration-fast) var(--sy-ease);
 
   // Per-color custom properties
   --btn: var(--sy-color-primary);
@@ -70,37 +68,29 @@
     --btn-soft-active: var(--sy-color-neutral-soft-active);
   }
 
+  // Keep action labels legible against both solid and tinted backgrounds.
+  --btn-ink: color-mix(in srgb, var(--btn) 68%, var(--sy-color-text));
+  --btn-ink-hover: color-mix(in srgb, var(--btn-hover) 68%, var(--sy-color-text));
+  --btn-ink-active: color-mix(in srgb, var(--btn-active) 60%, var(--sy-color-text));
+
   // Variants
   &--solid {
-    background-image: linear-gradient(
-      180deg,
-      color-mix(in srgb, var(--btn) 88%, white) 0%,
-      var(--btn) 100%
-    );
+    background-color: var(--btn-ink);
     color: var(--sy-color-text-inverse);
-    box-shadow: 0 1px 2px color-mix(in srgb, var(--btn) 28%, transparent);
+    box-shadow: var(--sy-shadow-sm);
 
     &:hover:not(:disabled) {
-      background-color: var(--btn-hover);
-      box-shadow: 0 5px 16px -6px color-mix(in srgb, var(--btn) 58%, transparent);
-      transform: translateY(-1px);
+      background-color: var(--btn-ink-hover);
     }
 
     &:active:not(:disabled) {
-      background-color: var(--btn-active);
-      background-image: none;
-      box-shadow: none;
-      transform: translateY(0);
+      background-color: var(--btn-ink-active);
     }
   }
 
   &--soft {
-    background-image: linear-gradient(
-      180deg,
-      color-mix(in srgb, var(--btn-soft) 84%, white) 0%,
-      var(--btn-soft) 100%
-    );
-    color: var(--btn);
+    background-color: var(--btn-soft);
+    color: var(--btn-ink);
 
     &:hover:not(:disabled) {
       background-color: var(--btn-soft-hover);
@@ -114,7 +104,7 @@
   &--outline {
     background-color: transparent;
     border: 1px solid color-mix(in srgb, var(--btn) 42%, var(--sy-color-border));
-    color: var(--btn);
+    color: var(--btn-ink);
 
     &:hover:not(:disabled) {
       background-color: var(--btn-soft);
@@ -129,7 +119,7 @@
 
   &--ghost {
     background-color: transparent;
-    color: var(--btn);
+    color: var(--btn-ink);
 
     &:hover:not(:disabled) {
       background-color: var(--btn-soft);
@@ -144,16 +134,16 @@
     height: auto;
     padding: 0 2px;
     background-color: transparent;
-    color: var(--btn);
+    color: var(--btn-ink);
 
     &:hover:not(:disabled) {
-      color: var(--btn-hover);
+      color: var(--btn-ink-hover);
       text-decoration: underline;
       text-underline-offset: 3px;
     }
 
     &:active:not(:disabled) {
-      color: var(--btn-active);
+      color: var(--btn-ink-active);
     }
   }
 
@@ -206,7 +196,6 @@
     border-color: transparent;
     color: var(--sy-color-text-disabled);
     box-shadow: none;
-    transform: none;
 
     &.sy-button--link {
       background-color: transparent;

@@ -43,7 +43,7 @@
     "ninepatch-core": "^3.0.0"
   },
   "peerDependencies": {
-    "vue": ">=3.4.0"
+    "vue": ">=3.5.0"
   },
   "devDependencies": {
     "@sycee-ui/styles": "workspace:*",
