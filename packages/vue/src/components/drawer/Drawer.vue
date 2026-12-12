@@ -1,15 +1,5 @@
 <script lang="ts">
 export type DrawerPlacement = 'right' | 'left' | 'top' | 'bottom';
-</script>
-
-<script setup lang="ts">
-import { computed, nextTick, ref, useAttrs, useId, watch } from 'vue';
-import { cx } from '../../utils/cx';
-import { isTopOverlay, registerOverlay } from '../../utils/overlays';
-import { useLocale } from '../../locale';
-import Icon from '../icon/Icon.vue';
-
-defineOptions({ name: 'SyDrawer', inheritAttrs: false });
 
 interface Props {
   /** Title rendered in the drawer header; the `title` slot takes precedence. */
@@ -25,6 +15,16 @@ interface Props {
   /** Closes when Escape is pressed. @default true */
   closeOnEsc?: boolean;
 }
+</script>
+
+<script setup lang="ts">
+import { type StyleValue, computed, nextTick, ref, useAttrs, useId, watch } from 'vue';
+import { cx } from '../../utils/cx';
+import { isTopOverlay, registerOverlay } from '../../utils/overlays';
+import { useLocale } from '../../locale';
+import Icon from '../icon/Icon.vue';
+
+defineOptions({ name: 'SyDrawer', inheritAttrs: false });
 
 const {
   title,
@@ -46,7 +46,7 @@ const open = defineModel<boolean>('open', { default: false });
 // `inheritAttrs: false` — fallthrough attrs go to the mask; class/style are
 // bound explicitly below.
 const attrs = useAttrs();
-const maskStyle = computed(() => attrs.style);
+const maskStyle = computed(() => attrs.style as StyleValue);
 const restAttrs = computed(() => {
   const { class: _class, style: _style, ...rest } = attrs;
   return rest;

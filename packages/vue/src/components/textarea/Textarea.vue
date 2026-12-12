@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, useAttrs } from 'vue';
+import { type StyleValue, computed, useAttrs } from 'vue';
 import { cx } from '../../utils/cx';
 import type { ComponentSize, InputStatus } from '../../types';
 
@@ -48,7 +48,7 @@ const nativeAttrs = computed(() => {
   return rest;
 });
 const rootClass = computed(() => cx('sy-textarea-wrapper', attrs.class as string | undefined));
-const rootStyle = computed(() => attrs.style);
+const rootStyle = computed(() => attrs.style as StyleValue);
 const boxClass = computed(() =>
   cx(
     'sy-textarea',

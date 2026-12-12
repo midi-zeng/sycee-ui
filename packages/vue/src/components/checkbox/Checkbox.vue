@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, ref, useAttrs, watchEffect } from 'vue';
+import { type StyleValue, computed, ref, useAttrs, watchEffect } from 'vue';
 import { cx } from '../../utils/cx';
 import Icon from '../icon/Icon.vue';
 
@@ -43,7 +43,7 @@ const rootClass = computed(() =>
     attrs.class as string | undefined,
   ),
 );
-const rootStyle = computed(() => attrs.style);
+const rootStyle = computed(() => attrs.style as StyleValue);
 
 const inputRef = ref<HTMLInputElement | null>(null);
 

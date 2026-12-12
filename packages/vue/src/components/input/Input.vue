@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, ref, useAttrs } from 'vue';
+import { type StyleValue, computed, ref, useAttrs } from 'vue';
 import { cx } from '../../utils/cx';
 import { useLocale } from '../../locale';
 import type { ComponentSize, InputStatus } from '../../types';
@@ -55,7 +55,7 @@ const rootClass = computed(() =>
     attrs.class as string | undefined,
   ),
 );
-const rootStyle = computed(() => attrs.style);
+const rootStyle = computed(() => attrs.style as StyleValue);
 
 const isHover = ref(false);
 const isFocus = ref(false);

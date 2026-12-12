@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, nextTick, ref, useAttrs, watch } from 'vue';
+import { type StyleValue, computed, nextTick, ref, useAttrs, watch } from 'vue';
 import { cx } from '../../utils/cx';
 import { useLocale } from '../../locale';
 import type { ComponentSize, InputStatus } from '../../types';
@@ -165,7 +165,7 @@ function clear(event: MouseEvent) {
 }
 
 const attrs = useAttrs();
-const rootStyle = computed(() => attrs.style);
+const rootStyle = computed(() => attrs.style as StyleValue);
 const restAttrs = computed(() => {
   const { class: _class, style: _style, ...rest } = attrs;
   return rest;

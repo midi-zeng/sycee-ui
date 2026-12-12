@@ -9,6 +9,9 @@ export default defineConfig({
   plugins: [
     react(),
     dts({
+      entryRoot: 'src',
+      outDirs: { dir: 'dist', moduleFormat: 'esm' },
+      pathsToAliases: false,
       include: ['src/**/*'],
       exclude: ['src/**/*.test.*', 'src/test-setup.ts'],
     }),

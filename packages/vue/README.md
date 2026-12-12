@@ -139,8 +139,7 @@ full token reference and the SCSS source live in
 Components use Vue 3.5's reactive props destructure with fully typed props.
 Shared unions `ComponentSize`, `ColorType`, `BorderType` and
 `InputStatus` are exported from the package root, along with
-`SelectOption` and `TableColumn`. Bundled `.d.ts` files (generated with
-`vue-tsc`) mean no extra `@types` package.
+`SelectOption` and `TableColumn`. The package includes ESM declarations (`.d.mts`) for the components and their props.
 
 ## Packaging notes
 

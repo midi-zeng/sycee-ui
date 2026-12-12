@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, nextTick, ref, useAttrs, useId, useSlots, watch } from 'vue';
+import { type StyleValue, computed, nextTick, ref, useAttrs, useId, useSlots, watch } from 'vue';
 import { cx } from '../../utils/cx';
 import { useLocale } from '../../locale';
 import Button from '../button/Button.vue';
@@ -173,7 +173,7 @@ watch(
 // `inheritAttrs: false` — fallthrough attrs go to the wrapper span; class/style
 // are bound explicitly below.
 const attrs = useAttrs();
-const rootStyle = computed(() => attrs.style);
+const rootStyle = computed(() => attrs.style as StyleValue);
 const restAttrs = computed(() => {
   const { class: _class, style: _style, ...rest } = attrs;
   return rest;

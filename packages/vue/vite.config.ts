@@ -9,6 +9,10 @@ export default defineConfig({
   plugins: [
     vue(),
     dts({
+      processor: 'vue',
+      entryRoot: 'src',
+      outDirs: { dir: 'dist', moduleFormat: 'esm' },
+      pathsToAliases: false,
       include: ['src/**/*'],
       exclude: ['src/**/*.test.*', 'src/test-setup.ts'],
       cleanVueFileName: true,

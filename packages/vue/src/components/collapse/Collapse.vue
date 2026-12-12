@@ -24,7 +24,7 @@ const model = defineModel<Array<string | number>>();
 
 const keys = computed(() => model.value ?? defaultOpenKeys);
 
-const headerBaseId = useId();
+const headerBaseId = useId()!;
 
 function toggle(name: string | number) {
   let next: Array<string | number>;

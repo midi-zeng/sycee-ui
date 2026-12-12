@@ -19,7 +19,7 @@ const { options = [], disabled = false, name } = defineProps<Props>();
 
 const model = defineModel<string | number | null>();
 
-const generatedName = useId();
+const generatedName = useId()!;
 
 provide(radioGroupKey, {
   value: model,
