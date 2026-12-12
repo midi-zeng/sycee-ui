@@ -131,7 +131,7 @@ reference and the SCSS source live in
 All prop interfaces are exported alongside their components
 (`ButtonProps`, `ModalProps`, …), plus the shared unions
 `ComponentSize`, `ColorType`, `BorderType` and `InputStatus`. Bundled
-`.d.ts` files mean no extra `@types` package.
+ESM declarations (`.d.mts`) provide types for the library.
 
 ## Packaging notes
 

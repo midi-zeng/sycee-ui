@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, nextTick, onUnmounted, ref, useAttrs, useId, useSlots, watch } from 'vue';
+import { type StyleValue, computed, nextTick, onUnmounted, ref, useAttrs, useId, useSlots, watch } from 'vue';
 import { cx } from '../../utils/cx';
 
 defineOptions({ name: 'SyTooltip', inheritAttrs: false });
@@ -193,7 +193,7 @@ onUnmounted(clearOpenTimer);
 // `inheritAttrs: false` — fallthrough attrs go to the wrapper span; class/style
 // are bound explicitly below.
 const attrs = useAttrs();
-const rootStyle = computed(() => attrs.style);
+const rootStyle = computed(() => attrs.style as StyleValue);
 const restAttrs = computed(() => {
   const { class: _class, style: _style, ...rest } = attrs;
   return rest;

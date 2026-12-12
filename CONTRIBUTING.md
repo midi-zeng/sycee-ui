@@ -25,6 +25,9 @@ pnpm lint     # oxlint
 
 **Packages must be built before the docs run** (`docs` imports their `dist`).
 
+The Vue package builds its declarations against the exact minimum Vue version.
+When changing that minimum, update its peer range, development dependency, and packed-package CI test together.
+
 ## The component contract
 
 `SPEC.md` at the repo root is the single source of truth for components:

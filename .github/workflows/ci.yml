@@ -28,16 +28,22 @@ jobs:
       - name: Build packages
         run: pnpm --filter './packages/*' build
 
-      - name: Import the packed Vue library on the minimum supported Vue version
+      - name: Check published types and the minimum Vue runtime
         run: |
           consumer_dir=$(mktemp -d)
           trap 'rm -rf "$consumer_dir"' EXIT
+          tsc="$PWD/node_modules/.bin/tsc"
+          cp .github/tests/package-types.ts "$consumer_dir/"
+          pnpm --filter @sycee-ui/react pack --pack-destination "$consumer_dir"
           pnpm --filter @sycee-ui/utils pack --pack-destination "$consumer_dir"
           pnpm --filter @sycee-ui/vue pack --pack-destination "$consumer_dir"
 
           cd "$consumer_dir"
-          echo '{"private":true}' > package.json
-          npm install --strict-peer-deps --no-audit --no-fund vue@3.5.0 ./sycee-ui-utils-*.tgz ./sycee-ui-vue-*.tgz
+          echo '{"private":true,"type":"module"}' > package.json
+          npm install --strict-peer-deps --no-audit --no-fund \
+            react@18 react-dom@18 @types/react@18 vue@3.5.0 ./sycee-ui-*.tgz
+          "$tsc" --noEmit --strict --target ES2022 --module ESNext --moduleResolution bundler package-types.ts
+          "$tsc" --noEmit --strict --target ES2022 --module NodeNext package-types.ts
           node --input-type=module <<'JS'
           import assert from 'node:assert/strict';
           import { version } from 'vue';

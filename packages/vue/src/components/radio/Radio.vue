@@ -12,13 +12,6 @@ export interface RadioGroupContext {
 }
 
 export const radioGroupKey: InjectionKey<RadioGroupContext> = Symbol('sy-radio-group');
-</script>
-
-<script setup lang="ts">
-import { computed, inject, useAttrs } from 'vue';
-import { cx } from '../../utils/cx';
-
-defineOptions({ name: 'SyRadio', inheritAttrs: false });
 
 interface Props {
   /** Label text rendered next to the dot; the default slot takes precedence. */
@@ -29,6 +22,13 @@ interface Props {
   /** Shared native input `name`; provided by RadioGroup when used inside one. */
   name?: string;
 }
+</script>
+
+<script setup lang="ts">
+import { type StyleValue, computed, inject, useAttrs } from 'vue';
+import { cx } from '../../utils/cx';
+
+defineOptions({ name: 'SyRadio', inheritAttrs: false });
 
 const { label, disabled = false, value, name } = defineProps<Props>();
 
@@ -60,7 +60,7 @@ const rootClass = computed(() =>
     attrs.class as string | undefined,
   ),
 );
-const rootStyle = computed(() => attrs.style);
+const rootStyle = computed(() => attrs.style as StyleValue);
 
 function onChange(event: Event) {
   const checked = (event.target as HTMLInputElement).checked;
