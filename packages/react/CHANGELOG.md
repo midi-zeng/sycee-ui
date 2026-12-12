@@ -1,5 +1,11 @@
 # @sycee-ui/react
 
+## 0.4.1
+
+### Patch Changes
+
+- [#7](https://github.com/midi-zeng/sycee-ui/pull/7) [`7df7485`](https://github.com/midi-zeng/sycee-ui/commit/7df7485ee290056edda1b5328bc1a34cf87d3c4d) Thanks [@midi-zeng](https://github.com/midi-zeng)! - Ship resolvable ESM type declarations for React and Vue, including Vue single-file component props and the shared utility exports.
+
 ## 0.4.0
 
 ### Patch Changes
