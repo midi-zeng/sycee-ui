@@ -1,5 +1,13 @@
 # @sycee-ui/vue
 
+## 0.5.0
+
+### Minor Changes
+
+- [#9](https://github.com/midi-zeng/sycee-ui/pull/9) [`42918b3`](https://github.com/midi-zeng/sycee-ui/commit/42918b37095d2e20a90065026d4cb8bcd311b31f) Thanks [@midi-zeng](https://github.com/midi-zeng)! - Named component imports now include their CSS automatically. Production ESM builds can remove unused components and their styles together. The package root remains safe for Node SSR.
+  
+  Remove the manual stylesheet import if you only use components. The existing `styles.css` entry and `@sycee-ui/styles` remain available for projects that need all styles or the SCSS source.
+
 ## 0.4.1
 
 ### Patch Changes
