@@ -15,7 +15,7 @@ class names, the same visual output, with parallel APIs across both packages.
 [![Docs](https://img.shields.io/badge/docs-github%20pages-blue)](https://midi-zeng.github.io/sycee-ui/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](./LICENSE)
 
-[Documentation](https://midi-zeng.github.io/sycee-ui/) · [Playground](https://midi-zeng.github.io/sycee-ui/playground/) · [Changelog](https://github.com/midi-zeng/sycee-ui/releases) · [Sponsor ♥](https://github.com/sponsors/midi-zeng)
+[Documentation](https://midi-zeng.github.io/sycee-ui/) · [Playground](https://midi-zeng.github.io/sycee-ui/playground/) · [Changelog](https://github.com/midi-zeng/sycee-ui/releases) · [Sponsor ♥](https://midi-zeng.github.io/sycee-ui/sponsor/)
 
 </div>
 
@@ -234,8 +234,9 @@ Run `pnpm changeset` to describe your change; the release workflow opens a
 
 ## Sponsor
 
-Sycee UI is MIT-licensed and free forever. If it saves you time, consider
-[sponsoring the project ♥](https://github.com/sponsors/midi-zeng).
+Sycee UI is free to use under the MIT license. If it saves you time, see how
+you can [support the project](https://midi-zeng.github.io/sycee-ui/sponsor/)
+([中文](https://midi-zeng.github.io/sycee-ui/zh/sponsor/)).
 
 ## License
 

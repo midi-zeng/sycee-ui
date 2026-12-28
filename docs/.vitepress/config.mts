@@ -1,7 +1,7 @@
 import { defineConfig } from 'vitepress';
 import vuePackage from '../../packages/vue/package.json';
 import react from '@vitejs/plugin-react';
-import { SPONSOR_URL } from './sponsor';
+import { sponsorPaths } from './sponsor';
 
 // GitHub project page base; override with DOCS_BASE when self-hosting.
 const base = process.env.DOCS_BASE ?? '/sycee-ui/';
@@ -117,7 +117,7 @@ const rootThemeConfig = {
     { text: 'Components', link: '/components/overview', activeMatch: '/components/' },
     { text: 'Utils', link: '/utils/overview', activeMatch: '/utils/' },
     { text: 'Playground', link: '/playground/' },
-    { text: '♥ Sponsor', link: SPONSOR_URL },
+    { text: '♥ Sponsor', link: sponsorPaths.en },
     {
       text: vuePackage.version,
       items: [
@@ -169,7 +169,7 @@ const zhThemeConfig = {
     { text: '组件', link: '/zh/components/overview', activeMatch: '/zh/components/' },
     { text: '工具', link: '/zh/utils/overview', activeMatch: '/zh/utils/' },
     { text: '演练场', link: '/zh/playground/' },
-    { text: '♥ 赞助', link: SPONSOR_URL },
+    { text: '♥ 赞助', link: sponsorPaths.zh },
     {
       text: vuePackage.version,
       items: [

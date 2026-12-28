@@ -238,10 +238,15 @@ html[lang='zh-CN'] .vp-doc li {
   margin-bottom: 4px;
 }
 
-.sponsor-card__desc {
+.sponsor-card .sponsor-card__desc {
   font-size: 14px;
+  line-height: 1.7;
   color: var(--vp-c-text-2);
   margin: 0;
+}
+
+.sponsor-card .VPButton {
+  text-decoration: none;
 }
 
 /* An interactive card needs intrinsic height, including on small screens. */

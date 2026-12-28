@@ -7,6 +7,12 @@ title: 介绍
 Sycee UI 是面向 **React** 和 **Vue 3** 的统一组件库。两个框架包共享设计令牌、
 类名、视觉输出与交互规范，让跨生态团队无需维护两套设计系统。
 
+<div class="vp-raw">
+
+<SponsorCard />
+
+</div>
+
 ## 设计原则
 
 - **一套设计语言，两个框架**：React 与 Vue 的 DOM 结构和类名一致。
