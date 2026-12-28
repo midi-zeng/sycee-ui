@@ -47,6 +47,10 @@
   }
 
   // Focus ring drawn on the box when the visually-hidden input is focused
+  &__native {
+    @include m.sy-hidden-control;
+  }
+
   &__native:focus-visible + .sy-checkbox__box {
     box-shadow: var(--sy-focus-ring);
   }

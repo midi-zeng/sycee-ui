@@ -28,5 +28,5 @@ features:
   - title: 常用工具集
     details: 独立 utils 包提供日期、数字、货币、百分比和相对时间格式化。
   - title: 面向现代浏览器
-    details: 纯 ESM、类型声明和可摇树导出，基于 Vite 8 与 Oxc 工具链。
+    details: 组件自动引入样式，ESM 生产构建按需保留组件的 JS 和 CSS。
 ---

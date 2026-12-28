@@ -9,6 +9,10 @@
   flex-direction: column;
   font-size: var(--sy-font-size-md);
 
+  &__checkbox {
+    @include m.sy-hidden-control;
+  }
+
   &__node {
     @include m.sy-control-base;
 

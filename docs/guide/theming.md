@@ -66,21 +66,16 @@ toggle in the navbar and watch the demos re-theme.
 
 ## Using the SCSS source
 
-The full SCSS source ships in the styles package, so design teams can build a
-custom theme file instead of patching CSS:
+Install `@sycee-ui/styles` if you need Sass helpers. To keep component CSS
+tree shaking, import just the mixins and load your overrides after the
+component styles. Importing `scss/index.scss` pulls in all components.
 
 ```scss
-// theme.scss
-@use '@sycee-ui/styles/scss/index.scss';
+@use '@sycee-ui/styles/scss/mixins' as sy;
 
-:root {
-  --sy-color-primary: #2563eb;
+.my-control {
+  @include sy.sy-focus-ring;
 }
-```
-
-```ts
-// main.ts — import your theme instead of the compiled css
-import './theme.scss';
 ```
 
 Files available under `@sycee-ui/styles/scss/`:

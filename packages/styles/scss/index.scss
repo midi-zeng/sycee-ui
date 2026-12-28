@@ -1,6 +1,8 @@
 // Sycee UI — entry point
 @use './tokens';
 @use './base';
+@use './spin';
+@use './fade';
 @use './components/icon';
 @use './components/button';
 @use './components/copy';

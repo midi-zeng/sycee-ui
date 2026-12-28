@@ -20,6 +20,8 @@
   cursor: text;
 
   &__native {
+    @include m.sy-native-field;
+
     width: 100%;
     min-height: 100%;
     padding: 0;

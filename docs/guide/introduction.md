@@ -31,9 +31,9 @@ takes the best idea from each:
 
 ## What it is
 
-- **`@sycee-ui/react`** — 24 React components (function components, `forwardRef`, strict types)
-- **`@sycee-ui/vue`** — the same 24 components as Vue 3 SFCs with `v-model` and slots
-- **`@sycee-ui/styles`** — SCSS source + compiled CSS: design tokens, dark theme, component styles
+- **`@sycee-ui/react`** — React components (function components, `forwardRef`, strict types)
+- **`@sycee-ui/vue`** — the same components as Vue 3 SFCs with `v-model` and slots
+- **`@sycee-ui/styles`** — optional SCSS source and full CSS. Both framework packages include styles automatically.
 
 ## What it is not (yet)
 

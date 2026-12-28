@@ -16,7 +16,8 @@
     "build": "sass scss/index.scss dist/styles.css --style=expanded --no-charset --source-map"
   },
   "devDependencies": {
-    "sass": "^1.108.2"
+    "sass": "^1.108.2",
+    "vite": "8.3.8"
   },
   "publishConfig": {
     "access": "public"

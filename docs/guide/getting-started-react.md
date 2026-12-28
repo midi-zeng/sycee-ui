@@ -16,10 +16,9 @@ Peer requirements: React 18+ (React 19 supported).
 
 ## Usage
 
-Import the stylesheet once at your app entry, then use components:
+Import components by name. Vite and other CSS-aware bundlers load their styles automatically.
 
 ```tsx
-import '@sycee-ui/react/styles.css';
 import { Button, Input } from '@sycee-ui/react';
 
 export function Profile() {
@@ -32,11 +31,28 @@ export function Profile() {
 }
 ```
 
-Every component is a named export — bundlers tree-shake what you don't use:
+## Tree shaking and migration
 
-```tsx
-import { Button } from '@sycee-ui/react'; // only Button code ends up in your bundle
+```ts
+import { Button } from '@sycee-ui/react';
 ```
+
+A production ESM build keeps the button, its styles and shared dependencies.
+Unused components such as `Table` contribute neither JS nor CSS. Importing
+only `useMediaQuery` adds no CSS. No Sycee-specific plugin is required.
+
+**Upgrading from 0.4.x** — Remove your manual CSS import to enable style
+tree shaking. If you rely on global classes for components you never import,
+you can still load the full stylesheet in your client entry. This may duplicate
+some rules.
+
+```ts
+import '@sycee-ui/react/styles.css';
+```
+
+For SSR, Node resolves the same package root without CSS imports. Include
+the client build's CSS in the rendered page. Use `@sycee-ui/styles` only
+when you need the standalone stylesheet or SCSS sources.
 
 ## Try it live
 

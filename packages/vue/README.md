@@ -41,11 +41,7 @@ const name = ref('');
 </template>
 ```
 
-Don't forget the stylesheet — once, near your app entry:
-
-```ts
-import '@sycee-ui/vue/styles.css';
-```
+Styles load automatically with the components.
 
 Idiomatic Vue throughout: `v-model` on form components, slots for content,
 props with the same enterprise-friendly names as the React package
@@ -143,10 +139,14 @@ Shared unions `ComponentSize`, `ColorType`, `BorderType` and
 
 ## Packaging notes
 
-- **ESM only**, named exports — bundlers can tree-shake unused components
-  (`sideEffects` is declared for CSS only).
-- The stylesheet import `@sycee-ui/vue/styles.css` is the one expected
-  side effect; import it once, near your app entry.
+- Named ESM imports load component CSS automatically. Production builds
+  can drop unused JavaScript and CSS together.
+- When upgrading, remove the manual stylesheet import for on-demand styles.
+  Keep `import '@sycee-ui/vue/styles.css'` only if you need all global classes.
+  Mixing both approaches can duplicate some rules.
+- Node SSR uses the same imports without loading CSS. Include the client
+  build's CSS in your HTML.
+
 - Ships `NOTICE.md` (icon path data is derived from
   [Lucide](https://lucide.dev), ISC License).
 

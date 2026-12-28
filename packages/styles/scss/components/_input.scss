@@ -4,6 +4,11 @@
 // Input
 // ---------------------------------------------------------------------------
 
+.sy-input:focus-within {
+  outline: none;
+  box-shadow: var(--sy-focus-ring);
+}
+
 .sy-input {
   @include m.sy-field-base;
   @include m.sy-focus-ring;
@@ -14,6 +19,8 @@
   cursor: text;
 
   &__native {
+    @include m.sy-native-field;
+
     flex: 1;
     min-width: 0;
     height: 100%;

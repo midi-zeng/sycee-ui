@@ -5,7 +5,7 @@ title: Components
 # Components
 
 Sycee UI ships **50 components** in both `@sycee-ui/react` and `@sycee-ui/vue`.
-They share one stylesheet, one visual language, and one set of accessibility
+They share component styles, one visual language, and one set of accessibility
 patterns.
 
 ## General

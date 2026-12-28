@@ -28,7 +28,6 @@ inside the package, so there is nothing else to install.
 ## Quick start
 
 ```tsx
-import '@sycee-ui/react/styles.css';
 import { Button, Input } from '@sycee-ui/react';
 
 export function App() {
@@ -135,10 +134,14 @@ ESM declarations (`.d.mts`) provide types for the library.
 
 ## Packaging notes
 
-- **ESM only**, named exports — bundlers can tree-shake unused components
-  (`sideEffects` is declared for CSS only).
-- The stylesheet import `@sycee-ui/react/styles.css` is the one expected
-  side effect; import it once, near your app entry.
+- Named ESM imports load component CSS automatically. Production builds
+  can drop unused JavaScript and CSS together.
+- When upgrading, remove the manual stylesheet import for on-demand styles.
+  Keep `import '@sycee-ui/react/styles.css'` only if you need all global classes.
+  Mixing both approaches can duplicate some rules.
+- Node SSR uses the same imports without loading CSS. Include the client
+  build's CSS in your HTML.
+
 - Ships `NOTICE.md` (icon path data is derived from
   [Lucide](https://lucide.dev), ISC License).
 

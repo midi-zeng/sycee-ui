@@ -28,12 +28,14 @@ jobs:
       - name: Build packages
         run: pnpm --filter './packages/*' build
 
-      - name: Check published types and the minimum Vue runtime
+      - name: Check packed types, SSR, and production tree shaking
         run: |
           consumer_dir=$(mktemp -d)
           trap 'rm -rf "$consumer_dir"' EXIT
           tsc="$PWD/node_modules/.bin/tsc"
-          cp .github/tests/package-types.ts "$consumer_dir/"
+          vite6="$PWD/docs/node_modules/vite/dist/node/index.js"
+          vite8="$PWD/packages/react/node_modules/vite/dist/node/index.js"
+          cp .github/tests/package-types.ts .github/tests/package-bundles.mjs "$consumer_dir/"
           pnpm --filter @sycee-ui/react pack --pack-destination "$consumer_dir"
           pnpm --filter @sycee-ui/utils pack --pack-destination "$consumer_dir"
           pnpm --filter @sycee-ui/vue pack --pack-destination "$consumer_dir"
@@ -44,15 +46,7 @@ jobs:
             react@18 react-dom@18 @types/react@18 vue@3.5.0 ./sycee-ui-*.tgz
           "$tsc" --noEmit --strict --target ES2022 --module ESNext --moduleResolution bundler package-types.ts
           "$tsc" --noEmit --strict --target ES2022 --module NodeNext package-types.ts
-          node --input-type=module <<'JS'
-          import assert from 'node:assert/strict';
-          import { version } from 'vue';
-          import { Button } from '@sycee-ui/vue';
-          import manifest from '@sycee-ui/vue/package.json' with { type: 'json' };
-
-          assert.equal(manifest.peerDependencies.vue, `>=${version}`);
-          assert.ok(Button);
-          JS
+          node package-bundles.mjs "$vite6" "$vite8"
 
       - name: Test
         run: pnpm --filter './packages/*' test
