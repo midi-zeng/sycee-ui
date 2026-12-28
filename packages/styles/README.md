@@ -18,12 +18,10 @@ SCSS source plus a compiled stylesheet.
 
 ## Do you need this package?
 
-Probably not — both component packages ship the compiled stylesheet
-themselves:
-
-```ts
-import '@sycee-ui/react/styles.css'; // or '@sycee-ui/vue/styles.css'
-```
+React and Vue users get compiled styles automatically from named component
+imports. Remove any manual stylesheet import to let the bundler drop unused
+component CSS. For all global classes, the framework packages also expose
+`@sycee-ui/react/styles.css` and `@sycee-ui/vue/styles.css` separately.
 
 Install `@sycee-ui/styles` when you want:
 
@@ -62,6 +60,7 @@ Everything is importable under `@sycee-ui/styles/scss/*`:
 @use '@sycee-ui/styles/scss/tokens';
 @use '@sycee-ui/styles/scss/base';
 @use '@sycee-ui/styles/scss/mixins' as *;
+@use '@sycee-ui/styles/scss/spin';
 @use '@sycee-ui/styles/scss/components/button';
 ```
 
@@ -134,12 +133,14 @@ backgrounds.
 ```
 scss/
   _tokens.scss       all --sy-* variables, light + dark
+  _spin.scss         shared loading animation
+  _fade.scss         shared overlay animations
   _base.scss         light-touch reset scoped to sy- class names
   _mixins.scss       sy-focus-ring, sy-ellipsis, sy-control-base, sy-field-base, …
   index.scss         entry: tokens + base + every component style
   components/        one file per component (_button.scss, _input.scss, …)
 dist/
-  styles.css         compiled stylesheet (what the component packages embed)
+  styles.css         complete compiled stylesheet
 ```
 
 The base reset only touches `[class^='sy-']` elements, so the library

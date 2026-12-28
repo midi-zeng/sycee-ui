@@ -21,7 +21,7 @@ Sycee UI 是面向 **React** 和 **Vue 3** 的统一组件库。两个框架包�
 | --- | --- |
 | `@sycee-ui/react` | React 组件、语言上下文和工具重导出 |
 | `@sycee-ui/vue` | Vue 3 组件、语言上下文和工具重导出 |
-| `@sycee-ui/styles` | SCSS 源码、设计令牌与编译后的 CSS |
+| `@sycee-ui/styles` | 可选的 SCSS 源码、设计令牌与全量 CSS。两个框架包均自动引入组件样式 |
 | `@sycee-ui/utils` | 框架无关的日期、数字和通用工具 |
 
 ## 下一步

@@ -25,6 +25,8 @@
   "exports": {
     ".": {
       "types": "./dist/index.d.mts",
+      "browser": "./dist/index.js",
+      "node": "./dist/index.node.js",
       "import": "./dist/index.js"
     },
     "./styles.css": "./dist/styles.css",

@@ -16,7 +16,7 @@ Install in an app running **Vue 3.5.0 or later**. Components use Vue's built-in 
 
 ## Usage
 
-Import the stylesheet once at your app entry, then use components directly:
+Import components by name. Vite and other CSS-aware bundlers load their styles automatically.
 
 ```vue
 <script setup lang="ts">
@@ -34,12 +34,7 @@ const name = ref('');
 </template>
 ```
 
-Don't forget the stylesheet:
-
-```ts
-// main.ts
-import '@sycee-ui/vue/styles.css';
-```
+The example includes both button and input styles automatically.
 
 ## Form components support `v-model`
 
@@ -54,13 +49,28 @@ All form components use `v-model` out of the box:
 They also emit framework-idiomatic events (`@change`, `@clear`, `@close`) and
 support slots where a React prop would accept a `ReactNode`.
 
-## Tree-shaking
-
-Every component is a named export of the ESM bundle:
+## Tree shaking and migration
 
 ```ts
-import { Button } from '@sycee-ui/vue'; // only Button ends up in your bundle
+import { Button } from '@sycee-ui/vue';
 ```
+
+A production ESM build keeps the button, its styles and shared dependencies.
+Unused components such as `Table` contribute neither JS nor CSS. Importing
+only `useMediaQuery` adds no CSS. No Sycee-specific plugin is required.
+
+**Upgrading from 0.4.x** — Remove your manual CSS import to enable style
+tree shaking. If you rely on global classes for components you never import,
+you can still load the full stylesheet in your client entry. This may duplicate
+some rules.
+
+```ts
+import '@sycee-ui/vue/styles.css';
+```
+
+For SSR, Node resolves the same package root without CSS imports. Include
+the client build's CSS in the rendered page. Use `@sycee-ui/styles` only
+when you need the standalone stylesheet or SCSS sources.
 
 ## Styling hooks
 

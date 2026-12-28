@@ -1,3 +1,4 @@
+import { libraryBuild } from '../styles/build.ts';
 import { defineConfig } from 'vitest/config';
 import react from '@vitejs/plugin-react';
 import dts from 'vite-plugin-dts';
@@ -16,21 +17,7 @@ export default defineConfig({
       exclude: ['src/**/*.test.*', 'src/test-setup.ts'],
     }),
   ],
-  build: {
-    lib: {
-      entry: {
-        index: 'src/index.ts',
-        styles: 'src/styles.ts',
-      },
-      formats: ['es'],
-      cssFileName: 'styles',
-    },
-    sourcemap: true,
-    target: 'es2020',
-    rollupOptions: {
-      external: [/^react(\/.*)?$/, /^react-dom(\/.*)?$/, /^scheduler(\/.*)?$/, /^ninepatch-core$/, /^@sycee-ui\/utils$/],
-    },
-  },
+  build: libraryBuild([/^react(\/.*)?$/, /^react-dom(\/.*)?$/, /^scheduler(\/.*)?$/, /^ninepatch-core$/, /^@sycee-ui\/utils$/]),
   test: {
     alias: {
       '@sycee-ui/utils': fileURLToPath(new URL('../utils/src/index.ts', import.meta.url)),

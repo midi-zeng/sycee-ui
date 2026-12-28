@@ -43,9 +43,9 @@ Sycee UI takes the best idea from each and applies it to **both** ecosystems:
 | [`@sycee-ui/vue`](./packages/vue) | The same 50 components as Vue 3 SFCs (`v-model`, slots) | [![npm](https://img.shields.io/npm/v/@sycee-ui/vue)](https://www.npmjs.com/package/@sycee-ui/vue) |
 | [`@sycee-ui/styles`](./packages/styles) | SCSS design tokens + compiled stylesheet | [![npm](https://img.shields.io/npm/v/@sycee-ui/styles)](https://www.npmjs.com/package/@sycee-ui/styles) |
 
-Requires **React ≥ 18** or **Vue ≥ 3.5.0**. Both component packages ship the
-compiled stylesheet themselves (`styles.css`), so `@sycee-ui/styles` is only
-needed if you want the SCSS source.
+Requires **React ≥ 18** or **Vue ≥ 3.5.0**. Install the package for your
+framework. Named imports include compiled CSS automatically in a CSS-aware
+bundler such as Vite. No extra package or plugin is required.
 
 ## Quick start
 
@@ -56,7 +56,6 @@ npm install @sycee-ui/react
 ```
 
 ```tsx
-import '@sycee-ui/react/styles.css';
 import { Button, Input } from '@sycee-ui/react';
 
 export function App() {
@@ -89,7 +88,23 @@ const name = ref('');
 </template>
 ```
 
-Don't forget: `import '@sycee-ui/vue/styles.css'`.
+### Styles and tree shaking
+
+With named ESM imports, production builds keep the components you use,
+their dependencies, shared design tokens and base CSS. Importing only
+`Button` leaves out the JavaScript and CSS for `Table`. Importing only a hook
+such as `useMediaQuery` adds no component CSS.
+
+**Upgrading from 0.4.x** — Remove the old stylesheet import to benefit from
+CSS tree shaking. If you use global classes outside the imported components,
+keep one full stylesheet import in your client entry. This can duplicate some rules.
+
+```ts
+import '@sycee-ui/react/styles.css'; // Vue projects use '@sycee-ui/vue/styles.css'
+```
+
+For SSR, Node loads a CSS-free entry from the same package root. Include
+the CSS from the client build in your rendered pages.
 
 ## Components
 
@@ -174,7 +189,7 @@ so you can import individual token files or bake overrides in at compile time.
 
 ## Features
 
-- **50 components** — one stylesheet, one design language, parallel APIs for
+- **50 components** — shared styles, one design language, parallel APIs for
   React 18+ and Vue 3.5.0+
 - **CSS-variable theming** — re-brand by overriding tokens; dark mode via
   `data-theme="dark"`

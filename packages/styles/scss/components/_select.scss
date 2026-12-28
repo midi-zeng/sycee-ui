@@ -4,6 +4,11 @@
 // Select
 // ---------------------------------------------------------------------------
 
+.sy-select.is-focused {
+  outline: none;
+  box-shadow: var(--sy-focus-ring);
+}
+
 .sy-select {
   position: relative;
   display: inline-block;
@@ -113,7 +118,7 @@
     border: 1px solid var(--sy-color-border);
     border-radius: var(--sy-radius-lg);
     box-shadow: var(--sy-shadow-lg);
-    animation: sy-dropdown-in var(--sy-duration-fast) var(--sy-ease);
+    animation: sy-select-in var(--sy-duration-fast) var(--sy-ease);
     transform-origin: top;
 
     &--top {
@@ -168,7 +173,7 @@
   }
 }
 
-@keyframes sy-dropdown-in {
+@keyframes sy-select-in {
   from {
     opacity: 0;
     transform: translateY(-4px) scale(0.98);

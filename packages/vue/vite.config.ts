@@ -1,3 +1,4 @@
+import { libraryBuild } from '../styles/build.ts';
 import { defineConfig } from 'vitest/config';
 import vue from '@vitejs/plugin-vue';
 import dts from 'vite-plugin-dts';
@@ -18,21 +19,7 @@ export default defineConfig({
       cleanVueFileName: true,
     }),
   ],
-  build: {
-    lib: {
-      entry: {
-        index: 'src/index.ts',
-        styles: 'src/styles.ts',
-      },
-      formats: ['es'],
-      cssFileName: 'styles',
-    },
-    sourcemap: true,
-    target: 'es2020',
-    rollupOptions: {
-      external: [/^vue(\/.*)?$/, /^@vue\/.*$/, /^ninepatch-core$/, /^@sycee-ui\/utils$/],
-    },
-  },
+  build: libraryBuild([/^vue(\/.*)?$/, /^@vue\/.*$/, /^ninepatch-core$/, /^@sycee-ui\/utils$/]),
   test: {
     alias: {
       '@sycee-ui/utils': fileURLToPath(new URL('../utils/src/index.ts', import.meta.url)),

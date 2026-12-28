@@ -42,8 +42,10 @@ then both implementations, then the styles.
 
 ## Writing a component
 
-1. **SCSS** — add `packages/styles/scss/components/_<name>..scss` using only
-   design tokens (`var(--sy-*)`); register it in `scss/index.scss`.
+1. **SCSS** — add `packages/styles/scss/components/_<name>.scss` using only
+   design tokens (`var(--sy-*)`); register it in `scss/index.scss`. Component directories map to CSS by name.
+   Record any class or animation dependencies outside the JS import graph in
+   `packages/styles/build.ts`.
 2. **React** — `packages/react/src/components/<name>/<Name>.tsx`; follow the
    exemplar in `components/button/Button.tsx`.
 3. **Vue** — `packages/vue/src/components/<name>/<Name>.vue`; follow

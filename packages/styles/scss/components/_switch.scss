@@ -5,6 +5,7 @@
 // ---------------------------------------------------------------------------
 
 .sy-switch {
+  font-family: inherit;
   @include m.sy-focus-ring;
 
   position: relative;

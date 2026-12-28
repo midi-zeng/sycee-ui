@@ -48,6 +48,10 @@
     line-height: var(--sy-line-height);
   }
 
+  &__native {
+    @include m.sy-hidden-control;
+  }
+
   &__native:focus-visible + .sy-radio__dot {
     box-shadow: var(--sy-focus-ring);
   }

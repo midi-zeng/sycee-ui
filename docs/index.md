@@ -24,7 +24,7 @@ features:
   - title: Accessible out of the box
     details: WAI-ARIA roles, keyboard navigation and focus-visible rings on every interactive component — Modal, Select, Tabs, Tooltip and more.
   - title: Tree-shakable ESM
-    details: Pure ES modules with side-effect-aware exports. Ship only the components you import; styles come from one small stylesheet.
+    details: Named component imports include styles automatically. Production builds drop unused JavaScript and CSS together.
   - title: Oxc-powered toolchain
     details: Built with Vite 8 on the Rolldown engine (Oxc under the hood) and linted with oxlint — fast builds, strict correctness checks.
   - title: TypeScript-first
