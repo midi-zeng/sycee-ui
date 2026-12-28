@@ -136,6 +136,9 @@ ESM declarations (`.d.mts`) provide types for the library.
 
 - Named ESM imports load component CSS automatically. Production builds
   can drop unused JavaScript and CSS together.
+- Since 0.6, components share only the theme variables they use. If your own
+  CSS needs other `--sy-*` variables, load the full stylesheet or include
+  `@use '@sycee-ui/styles/scss/tokens';` in Sass.
 - When upgrading, remove the manual stylesheet import for on-demand styles.
   Keep `import '@sycee-ui/react/styles.css'` only if you need all global classes.
   Mixing both approaches can duplicate some rules.

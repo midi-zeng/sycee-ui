@@ -59,6 +59,10 @@ A production ESM build keeps the button, its styles and shared dependencies.
 Unused components such as `Table` contribute neither JS nor CSS. Importing
 only `useMediaQuery` adds no CSS. No Sycee-specific plugin is required.
 
+**Upgrading from 0.5.x** — Named imports now include only the light and dark
+theme variables required by the selected components. If your own CSS uses
+other variables, [load all tokens](./theming#design-tokens) or use the full stylesheet.
+
 **Upgrading from 0.4.x** — Remove your manual CSS import to enable style
 tree shaking. If you rely on global classes for components you never import,
 you can still load the full stylesheet in your client entry. This may duplicate

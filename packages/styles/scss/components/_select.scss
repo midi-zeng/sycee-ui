@@ -24,10 +24,6 @@
     gap: var(--sy-space-2);
     cursor: pointer;
     text-align: left;
-
-    &:hover:not(.is-disabled) {
-      border-color: var(--sy-color-border-strong);
-    }
   }
 
   &__value {

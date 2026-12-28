@@ -1,7 +1,9 @@
+import { readdirSync } from 'node:fs';
 import { posix } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { compile } from 'sass';
 import type { BuildOptions } from 'vite';
+import { splitTokens } from './tokens.ts';
 
 const scss = fileURLToPath(new URL('./scss/', import.meta.url));
 
@@ -17,7 +19,7 @@ const dependencies: Record<string, string[]> = {
 };
 
 export function libraryBuild(external: RegExp[]): BuildOptions {
-  const styles = new Set<string>();
+  let tokenImports: Map<string, string[]>;
   return {
     lib: { entry: 'src/index.ts' },
     target: 'es2020',
@@ -35,11 +37,10 @@ export function libraryBuild(external: RegExp[]): BuildOptions {
             const name = /^components\/([^/]+)\//.exec(fileName)?.[1];
             if (!name) return '';
             const dir = posix.relative(posix.dirname(fileName), 'styles');
-            return ['tokens', 'base', ...(dependencies[name] ?? []), name]
-              .map((style) => {
-                styles.add(style);
-                return `import '${dir}/${style}.css';`;
-              })
+            const styles = ['base', ...(dependencies[name] ?? []), name];
+            const tokens = new Set(styles.flatMap(style => tokenImports.get(style) ?? []));
+            return [...tokens, ...styles]
+              .map(style => `import '${dir}/${style}.css';`)
               .join('\n');
           },
         },
@@ -48,17 +49,25 @@ export function libraryBuild(external: RegExp[]): BuildOptions {
       ],
       plugins: [{
         name: 'sycee-component-styles',
-        generateBundle(options) {
-          if (!options.preserveModules) return;
-          const emit = (fileName: string, source: string) => {
+        buildStart() {
+          const compileStyle = (source: string) => {
             const result = compile(scss + source, { style: 'compressed', charset: false });
             for (const url of result.loadedUrls) this.addWatchFile(fileURLToPath(url));
-            this.emitFile({ type: 'asset', fileName, source: result.css });
+            return result.css;
           };
-          emit('styles.css', 'index.scss');
-          for (const style of styles) {
-            const folder = ['tokens', 'base', 'spin', 'fade'].includes(style) ? '' : 'components/';
-            emit(`styles/${style}.css`, `${folder}_${style}.scss`);
+          const styles = new Map<string, string>();
+          for (const name of ['base', 'spin', 'fade']) {
+            styles.set(name, compileStyle(`_${name}.scss`));
+          }
+          for (const file of readdirSync(scss + 'components').sort()) {
+            const name = /^_(.+)\.scss$/.exec(file)?.[1];
+            if (name) styles.set(name, compileStyle('components/' + file));
+          }
+          const tokens = splitTokens(compileStyle('_tokens.scss'), styles);
+          tokenImports = tokens.imports;
+          this.emitFile({ type: 'asset', fileName: 'styles.css', source: compileStyle('index.scss') });
+          for (const [name, source] of [...styles, ...tokens.files]) {
+            this.emitFile({ type: 'asset', fileName: `styles/${name}.css`, source });
           }
         },
       }],
