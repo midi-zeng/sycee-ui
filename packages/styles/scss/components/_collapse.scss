@@ -29,10 +29,8 @@
     padding: var(--sy-space-4);
     border-radius: 0;
     background-color: transparent;
-    color: var(--sy-color-text);
     font-weight: var(--sy-font-weight-medium);
     text-align: left;
-    cursor: pointer;
 
     &:hover:not(.is-disabled) {
       background-color: var(--sy-color-bg-tertiary);

@@ -55,6 +55,17 @@ then both implementations, then the styles.
 6. **Docs** — create `docs/components/<name>.md` with live demos (see
    `docs/components/button.md`) and demo files under `docs/demos/<name>/`.
 
+## CSS size checks
+
+The shared build follows `var(--sy-*)` references in compiled component CSS
+and both themes. Tokens used by the same styles share an import path. Keep
+global theme declarations in `packages/styles/scss/_tokens.scss`.
+
+CI builds each styled export from the packed React and Vue packages. Add an
+entry in `.github/tests/css-budgets.json` for a new component. The two values
+are maximum minified CSS bytes and gzip bytes for Vite 8. The Button budget
+also applies to Vite 6. Review the size delta before increasing a budget.
+
 ## Submitting changes
 
 1. Branch from `main`.

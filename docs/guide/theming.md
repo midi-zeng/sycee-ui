@@ -10,6 +10,20 @@ tokens in one place, in either CSS or SCSS.
 
 ## Design tokens
 
+Since 0.6, a named import includes the variables used by that component,
+including their dependencies and dark overrides. For example, importing
+only `Button` won't define `--sy-font-family-mono`.
+
+If your own CSS needs the full set, install `@sycee-ui/styles` and add this
+line to your app's Sass entry before your overrides. This adds no component rules.
+
+```scss
+@use '@sycee-ui/styles/scss/tokens';
+```
+
+For plain CSS, the full `@sycee-ui/react/styles.css` or
+`@sycee-ui/vue/styles.css` entry includes every variable and component.
+
 The `:root` block in `@sycee-ui/styles` defines the light theme:
 
 ```css

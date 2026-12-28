@@ -23,6 +23,11 @@ imports. Remove any manual stylesheet import to let the bundler drop unused
 component CSS. For all global classes, the framework packages also expose
 `@sycee-ui/react/styles.css` and `@sycee-ui/vue/styles.css` separately.
 
+Starting with 0.6, each component brings in only the light and dark
+variables it references. To use all tokens in your own styles without
+loading every component, install this package and add
+`@use '@sycee-ui/styles/scss/tokens';` to your Sass entry.
+
 Install `@sycee-ui/styles` when you want:
 
 - **The SCSS source** — import individual token files or bake overrides in

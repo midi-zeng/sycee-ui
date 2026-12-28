@@ -95,6 +95,11 @@ their dependencies, shared design tokens and base CSS. Importing only
 `Button` leaves out the JavaScript and CSS for `Table`. Importing only a hook
 such as `useMediaQuery` adds no component CSS.
 
+**Upgrading from 0.5.x** — Components now load only the light and dark
+tokens they use. Shared tokens are included once per bundle. If your own
+CSS reads additional `--sy-*` variables, load the complete token set with
+`@use '@sycee-ui/styles/scss/tokens';` in Sass or use the full CSS entry below.
+
 **Upgrading from 0.4.x** — Remove the old stylesheet import to benefit from
 CSS tree shaking. If you use global classes outside the imported components,
 keep one full stylesheet import in your client entry. This can duplicate some rules.

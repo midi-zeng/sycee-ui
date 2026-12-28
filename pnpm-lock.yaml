@@ -295,6 +295,9 @@ importers:
 
   packages/styles:
     devDependencies:
+      postcss:
+        specifier: 8.5.32
+        version: 8.5.32
       sass:
         specifier: ^1.108.2
         version: 1.108.2

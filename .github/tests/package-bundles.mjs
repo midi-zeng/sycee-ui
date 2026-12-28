@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict';
 import { writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
+import { gzipSync } from 'node:zlib';
+import budgets from './css-budgets.json' with { type: 'json' };
 import { createElement } from 'react';
 import { renderToString as renderReact } from 'react-dom/server';
 import { h, version } from 'vue';
@@ -13,6 +15,37 @@ import manifest from '@sycee-ui/vue/package.json' with { type: 'json' };
 assert.equal(manifest.peerDependencies.vue, `>=${version}`);
 assert.match(renderReact(createElement(ReactButton, null, 'Save')), /sy-button/);
 assert.match(await renderVue(h(VueButton, null, () => 'Save')), /sy-button/);
+
+// Compare theme values with the complete stylesheet as built by the same
+// minifier. Local variables (e.g. --sy-tree-depth) are supplied by components.
+function themeValues(css) {
+  const values = new Map();
+  for (const [, selector, body] of css.matchAll(/(:root|\[data-theme=["']?dark["']?\])\{([^}]+)\}/g)) {
+    for (const [, prop, value] of body.matchAll(/(--sy-[\w-]+):([^;]+)/g)) {
+      const key = selector + prop;
+      assert.ok(!values.has(key), `Duplicate token ${key}`);
+      values.set(key, value.trim());
+    }
+  }
+  return values;
+}
+
+function checkTokens(css, theme) {
+  const used = new Set(Array.from(css.matchAll(/var\((--sy-[\w-]+)/g), match => match[1]));
+  const expected = new Map();
+  for (const [key, value] of theme) {
+    if (used.has(key.slice(key.indexOf('--sy-')))) expected.set(key, value);
+  }
+  assert.deepEqual(themeValues(css), expected);
+}
+
+function checkSize(name, css) {
+  const [raw, gzip] = budgets[name];
+  const actual = Buffer.byteLength(css);
+  const compressed = gzipSync(css).length;
+  assert.ok(actual <= raw, `${name} CSS: ${actual} > ${raw} bytes`);
+  assert.ok(compressed <= gzip, `${name} gzip: ${compressed} > ${gzip} bytes`);
+}
 
 // Exercise the versions used by the docs and the library against packed files.
 for (const vite of process.argv.slice(2)) {
@@ -40,7 +73,12 @@ for (const vite of process.argv.slice(2)) {
       return { js, css };
     }
 
+    const theme = themeValues((await bundle('useMediaQuery', true)).css);
+    assert.ok(theme.has(':root--sy-font-family-mono'));
+    assert.ok([...theme.keys()].some(key => key.startsWith('[data-theme')));
     const button = await bundle('Button');
+    checkSize('Button', button.css);
+    checkTokens(button.css, theme);
     assert.match(button.js, /sy-button/);
     assert.match(button.css, /\.sy-button\{/);
     assert.match(button.css, /--sy-color-primary:/);
@@ -51,6 +89,7 @@ for (const vite of process.argv.slice(2)) {
     assert.doesNotMatch(hook.js, /sy-(button|table|modal)/);
 
     const { css } = await bundle('Copy, Drawer, Spinner, Switch');
+    checkTokens(css, theme);
     for (const name of ['copy', 'button', 'drawer', 'spinner', 'switch', 'icon']) {
       assert.ok(css.includes(`.sy-${name}`), `Missing ${name} styles`);
     }
@@ -64,5 +103,17 @@ for (const vite of process.argv.slice(2)) {
     const full = await bundle('Button', true);
     assert.match(full.css, /\.sy-table\{/);
     assert.doesNotMatch(full.js, /sy-table/);
+
+    // Run the complete size matrix with the library's Vite version.
+    if (Number.parseInt(version, 10) >= 8) {
+      for (const name of Object.keys(await import(pkg))) {
+        if (name === 'LocaleProvider' || !/^(?:[A-Z]|dialog$|notification$|message$)/.test(name)) continue;
+        assert.ok(budgets[name], `Add a CSS budget for ${name}`);
+        const result = await bundle(name);
+        assert.match(result.css, /\.sy-/, `Missing styles for ${name}`);
+        checkTokens(result.css, theme);
+        checkSize(name, result.css);
+      }
+    }
   }
 }

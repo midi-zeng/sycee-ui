@@ -35,7 +35,7 @@ jobs:
           tsc="$PWD/node_modules/.bin/tsc"
           vite6="$PWD/docs/node_modules/vite/dist/node/index.js"
           vite8="$PWD/packages/react/node_modules/vite/dist/node/index.js"
-          cp .github/tests/package-types.ts .github/tests/package-bundles.mjs "$consumer_dir/"
+          cp .github/tests/css-budgets.json .github/tests/package-types.ts .github/tests/package-bundles.mjs "$consumer_dir/"
           pnpm --filter @sycee-ui/react pack --pack-destination "$consumer_dir"
           pnpm --filter @sycee-ui/utils pack --pack-destination "$consumer_dir"
           pnpm --filter @sycee-ui/vue pack --pack-destination "$consumer_dir"

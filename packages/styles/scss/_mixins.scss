@@ -32,6 +32,11 @@
   overflow: hidden;
 }
 
+@mixin sy-control-transition {
+  transition: var(--sy-duration-fast) var(--sy-ease);
+  transition-property: color, background-color, border-color, box-shadow;
+}
+
 // Common base for interactive controls (buttons, inputs, selects, ...).
 @mixin sy-control-base {
   position: relative;
@@ -46,11 +51,7 @@
   border: none;
   cursor: pointer;
   user-select: none;
-  transition:
-    color var(--sy-duration-fast) var(--sy-ease),
-    background-color var(--sy-duration-fast) var(--sy-ease),
-    border-color var(--sy-duration-fast) var(--sy-ease),
-    box-shadow var(--sy-duration-fast) var(--sy-ease);
+  @include sy-control-transition;
 }
 
 // Base for boxed form controls (input, select trigger, textarea).
@@ -66,11 +67,7 @@
   background-color: var(--sy-color-bg);
   border: 1px solid var(--sy-color-border);
   border-radius: var(--sy-radius-md);
-  transition:
-    color var(--sy-duration-fast) var(--sy-ease),
-    background-color var(--sy-duration-fast) var(--sy-ease),
-    border-color var(--sy-duration-fast) var(--sy-ease),
-    box-shadow var(--sy-duration-fast) var(--sy-ease);
+  @include sy-control-transition;
 
   &:hover:not(.is-disabled) {
     border-color: var(--sy-color-border-strong);
